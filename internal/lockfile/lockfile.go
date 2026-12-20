@@ -213,7 +213,7 @@ func compareSigMap(beadID, module, kind string, locked, current map[string]strin
 				Module:  module,
 				Symbol:  sym,
 				Message: fmt.Sprintf("Locked %s %q on bead %s changed its elaborated Lean signature (potential weakening)", kind, sym, beadID),
-				Hint:    fmt.Sprintf("Do not weaken accepted invariants to satisfy a new bead. Expand plan scope instead, or explicitly supersede %s via `bd dep add <new-id> %s -t supersedes`.", beadID, beadID),
+				Hint:    fmt.Sprintf("Do not weaken accepted invariants to satisfy a new bead. If the new requirement explicitly acknowledges the existing behavior, supersede %s via `bd dep add <new-id> %s -t supersedes`. Otherwise stop and report the conflict.", beadID, beadID),
 			})
 		}
 	}

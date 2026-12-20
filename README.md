@@ -2,7 +2,7 @@
 
 This project is inspired by the recent success of agents using Lean. The core idea is to imbue the requirements with a sense of soundness as they are planned, and to offer a means of detecting conflicts among them without reconsidering all tasks anew from their text.
 
-Accord is a Lean 4 plan-harmony checker for [Beads](https://github.com/gastownhall/beads). Each formalized plan bead contributes a Lean module. When a new requirement cuts against an accepted behavior, Accord reports a concrete counterexample so the missing scope can be added before implementation starts.
+Accord is a Lean 4 plan-harmony checker for [Beads](https://github.com/gastownhall/beads). Each formalized plan bead contributes a Lean module. When a new requirement cuts against an accepted behavior, Accord reports a concrete counterexample. If the new requirement explicitly acknowledges the existing behavior, the agent may infer that the old requirement should be superseded. Otherwise the agent should stop and report the conflict before implementation starts.
 
 Accord is a standalone CLI. It calls `bd` to read Beads state and, after a successful gate, to stamp proof certificates and resolve gates. Day-to-day tracking stays on `bd`: agents still run `bd create`, `bd ready`, and related commands directly. Accord does not intercept those commands. Agents run `accord check` and `accord gate` themselves.
 
@@ -86,7 +86,7 @@ accord init --pre-push --ci
 
 1. Create plan beads, including a `gate` that blocks implementation.
 2. Write `plan/Plan/Beads/<Module>.lean` and attach `metadata.accord`.
-3. Run `accord check` while iterating. Conflicts come back with a state and trace.
+3. Run `accord check` while iterating. Conflicts come back with a state and trace. If the new requirement explicitly acknowledges the existing behavior, supersede the old requirement. Otherwise stop and report the conflict.
 4. Run `accord gate <id>` to lock signatures, stamp a proof certificate, and resolve the gate.
 5. Implement the unblocked work. If the code and spec disagree, change one of them and re-check.
 
@@ -110,7 +110,7 @@ Formalized bead metadata:
 }
 ```
 
-To replace an accepted invariant, reopen the bead or add a Beads `supersedes` edge:
+When the new requirement explicitly supersedes an accepted invariant, reopen the bead or add a Beads `supersedes` edge:
 
 ```bash
 bd dep add <new-id> <old-id> -t supersedes

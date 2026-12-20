@@ -106,7 +106,7 @@ func Run(opts Options) (*Result, error) {
 	// Store compact workflow reminder for `bd prime`.
 	_ = bdClient.Remember(
 		"accord.workflow",
-		"Accord Lean 4 harmony gate is active. Formalize plan beads in plan/Plan/Beads/, set metadata.accord, never weaken plan/accord.lock, and run `accord gate <id>` to prove and unlock implementation tasks.",
+		"Accord Lean 4 harmony gate is active. Formalize plan beads in plan/Plan/Beads/, set metadata.accord, never weaken plan/accord.lock, infer supersede only when a new requirement explicitly acknowledges the existing behavior, otherwise stop and report the conflict, and run `accord gate <id>` to prove and unlock implementation tasks.",
 	)
 
 	// Scaffold `plan/` Lake project.

@@ -25,7 +25,7 @@ This repository uses **Accord** with **Beads (`bd`)** so planned changes can be 
      ```json
      { "accord": { "waived": true, "reason": "CSS spacing tweak" } }
      ```
-3. **Iterate with counterexamples.** Run `accord check <id>` or `accord counterexample --module Plan.Beads.X <expr>`. If a new requirement conflicts with an accepted behavior, expand plan scope. Do not weaken the existing invariant.
+3. **Iterate with counterexamples.** Run `accord check <id>` or `accord counterexample --module Plan.Beads.X <expr>`. If a new requirement conflicts with an accepted behavior, assess whether the new requirement explicitly acknowledges that existing behavior. If it does, the intent to supersede the old requirement is clear: record the conflict, supersede the old bead, and incorporate the new requirement. If it does not, stop and report the conflict with the counterexample. Do not weaken the existing invariant to make an unacknowledged requirement pass.
 4. **Unlock implementation with `accord gate <id>`.** This is the step that verifies the plan, locks signatures in `plan/accord.lock`, stamps `metadata.accord.proofCert`, and resolves the blocking gate.
 
 ### Rules
@@ -33,7 +33,8 @@ This repository uses **Accord** with **Beads (`bd`)** so planned changes can be 
 - Invoke `accord check` and `accord gate` yourself. Beads hooks only mark changed formalized beads `accord:stale`.
 - Do not hand-edit `plan/Plan/Harmony.lean`.
 - Do not use `sorry`, `admit`, `axiom`, `unsafe`, `native_decide`, `@[extern]`, or `implemented_by`.
-- Do not weaken locked invariants in `plan/accord.lock`. Reopen the bead or replace it with `bd dep add <new-id> <old-id> -t supersedes`.
+- Do not weaken locked invariants in `plan/accord.lock`. When the new requirement explicitly supersedes an accepted behavior, reopen the bead or replace it with `bd dep add <new-id> <old-id> -t supersedes`.
+- When a conflict is surfaced, infer the resolution only when the new requirement clearly recognizes the prior behavior and intends to replace it. Otherwise stop and report the conflict.
 - Provide an inhabited `modelWitness` and at least one negative `expectFails` probe when the spec can be vacuous.
 - Resolve Accord gates with `accord gate`, not `bd gate resolve` or `bd close --force`.
 - If implementation and spec disagree, stop and decide whether the spec or the code is wrong. Change that artifact, then re-check.

@@ -25,7 +25,7 @@ This repository's `.github/workflows/accord.yml` includes that hydrate step. Re-
 
 - Keep changes focused and include tests for behavior changes.
 - Run `gofmt`, `go vet ./...`, and `make test` before opening a pull request.
-- Do not weaken an accepted plan invariant to make a new requirement pass. Expand scope or supersede the old bead instead.
+- When a new requirement conflicts with an accepted plan invariant, infer supersede only if the new requirement explicitly acknowledges the existing behavior. Otherwise stop and report the conflict. Do not weaken an accepted invariant to make an unacknowledged requirement pass.
 
 ## License
 

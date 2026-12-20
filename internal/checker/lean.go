@@ -310,7 +310,7 @@ func (l *LeanChecker) Check(req CheckRequest) (*schema.CheckReport, error) {
 					Symbol:         r.Symbol,
 					Message:        fmt.Sprintf("Plan conflict counterexample in %s: %s", r.Symbol, r.Summary),
 					Counterexample: &ce,
-					Hint:           "The plan violates an executable invariant. Expand plan scope with the missing reconciliation bead(s) or revise the conflicting requirement.",
+					Hint:           "The plan violates an executable invariant. If the new requirement explicitly acknowledges the existing behavior, supersede the old requirement. Otherwise stop and report the conflict.",
 				})
 			} else if r.Kind == "expectFail" && r.Passed {
 				report.Findings = append(report.Findings, schema.Finding{
