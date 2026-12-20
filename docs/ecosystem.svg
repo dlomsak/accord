@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="700" viewBox="0 0 980 700" role="img" aria-labelledby="title desc">
+  <title id="title">How Accord sits between Beads and Lean</title>
+  <desc id="desc">An agent plans in Beads, writes Lean specs, and invokes Accord. Accord exports bead metadata, generates Harmony.lean, asks Lean to verify proofs and signatures, and writes back only when accord gate succeeds. Check reports only. Gate locks accord.lock, stamps proofCert, and resolves the gate so implementation can enter bd ready. Application code stays outside the proof.</desc>
+
+  <rect width="980" height="700" rx="20" fill="#f7f5f1"/>
+
+  <text x="490" y="36" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" letter-spacing="1.8" fill="#78716c">ACCORD IN THE TOOLCHAIN</text>
+
+  <!-- Workflow strip -->
+  <rect x="28" y="52" width="924" height="58" rx="14" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="48" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" letter-spacing="1.2" fill="#78716c">WORKFLOW</text>
+
+  <rect x="48" y="82" width="150" height="18" rx="9" fill="#eff6ff"/>
+  <text x="123" y="95" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#1e3a8a">1  Plan in Beads</text>
+  <text x="208" y="95" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#a8a29e">→</text>
+  <rect x="222" y="82" width="150" height="18" rx="9" fill="#f5f3ff"/>
+  <text x="297" y="95" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#5b21b6">2  Write Lean specs</text>
+  <text x="382" y="95" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#a8a29e">→</text>
+  <rect x="396" y="82" width="150" height="18" rx="9" fill="#f0fdfa"/>
+  <text x="471" y="95" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#115e59">3  accord check</text>
+  <text x="556" y="95" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#a8a29e">→</text>
+  <rect x="570" y="82" width="150" height="18" rx="9" fill="#ccfbf1"/>
+  <text x="645" y="95" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#115e59">4  accord gate</text>
+  <text x="730" y="95" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#a8a29e">→</text>
+  <rect x="744" y="82" width="188" height="18" rx="9" fill="#fafaf9" stroke="#d6d3d1"/>
+  <text x="838" y="95" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#44403c">5  Implement unlocked work</text>
+
+  <!-- Beads -->
+  <rect x="28" y="130" width="280" height="430" rx="16" fill="#ffffff" stroke="#d6d3d1"/>
+  <path d="M28 146 a16 16 0 0 1 16-16 h248 a16 16 0 0 1 16 16 v30 H28 z" fill="#1d4ed8"/>
+  <text x="48" y="152" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" letter-spacing="1.2" fill="#bfdbfe">TRACKER</text>
+  <text x="48" y="172" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="650" fill="#ffffff">Beads</text>
+
+  <rect x="48" y="202" width="240" height="36" rx="8" fill="#eff6ff"/>
+  <text x="60" y="225" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1e3a8a">bd CLI</text>
+
+  <rect x="48" y="246" width="240" height="64" rx="8" fill="#eff6ff"/>
+  <text x="60" y="267" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#1e3a8a">Plan beads</text>
+  <text x="60" y="285" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1d4ed8">metadata.accord</text>
+  <text x="60" y="301" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#1d4ed8">links each bead to a Lean module</text>
+
+  <rect x="48" y="318" width="240" height="52" rx="8" fill="#eff6ff"/>
+  <text x="60" y="339" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#1e3a8a">Gate bead</text>
+  <text x="60" y="357" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#1d4ed8">holds implementation out of bd ready</text>
+
+  <rect x="48" y="378" width="240" height="52" rx="8" fill="#eff6ff"/>
+  <text x="60" y="399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1e3a8a">bd ready</text>
+  <text x="60" y="417" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#1d4ed8">shows work only after the gate opens</text>
+
+  <rect x="48" y="438" width="240" height="52" rx="8" fill="#f8fafc" stroke="#dbeafe"/>
+  <text x="60" y="459" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#1e40af">hooks mark accord:stale</text>
+  <text x="60" y="477" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#1d4ed8">after a write; they cannot reject it</text>
+
+  <rect x="48" y="498" width="240" height="46" rx="8" fill="#f8fafc" stroke="#dbeafe"/>
+  <text x="60" y="517" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#1e3a8a">accord-plan formula</text>
+  <text x="60" y="533" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#1d4ed8">formalize → gate → implement</text>
+
+  <!-- Accord -->
+  <rect x="350" y="130" width="280" height="430" rx="16" fill="#ffffff" stroke="#d6d3d1"/>
+  <path d="M350 146 a16 16 0 0 1 16-16 h248 a16 16 0 0 1 16 16 v30 H350 z" fill="#0f766e"/>
+  <text x="370" y="152" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" letter-spacing="1.2" fill="#99f6e4">CHECKER</text>
+  <text x="370" y="172" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="650" fill="#ffffff">Accord</text>
+
+  <rect x="370" y="202" width="240" height="52" rx="8" fill="#f0fdfa"/>
+  <text x="382" y="223" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#115e59">accord init</text>
+  <text x="382" y="241" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#0f766e">scaffolds plan/, hooks, AGENTS.md</text>
+
+  <rect x="370" y="262" width="240" height="80" rx="8" fill="#f0fdfa"/>
+  <text x="382" y="283" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#115e59">check / counterexample</text>
+  <text x="382" y="301" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#0f766e">bd export + Lean modules</text>
+  <text x="382" y="317" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#0f766e">emits Harmony.lean, compares lock</text>
+  <text x="382" y="333" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#0f766e">reports only; bead state unchanged</text>
+
+  <rect x="370" y="350" width="240" height="80" rx="8" fill="#ccfbf1"/>
+  <text x="382" y="371" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#115e59">gate</text>
+  <text x="382" y="389" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#0f766e">on success: lock signatures</text>
+  <text x="382" y="405" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#0f766e">stamp metadata.accord.proofCert</text>
+  <text x="382" y="421" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#0f766e">resolve the gate bead</text>
+
+  <rect x="370" y="438" width="240" height="52" rx="8" fill="#f8fafc" stroke="#ccfbf1"/>
+  <text x="382" y="459" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#115e59">Calls bd for Beads state</text>
+  <text x="382" y="477" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#115e59">Does not intercept bd commands</text>
+
+  <rect x="370" y="498" width="240" height="46" rx="8" fill="#f8fafc" stroke="#ccfbf1"/>
+  <text x="382" y="517" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" fill="#115e59">On conflict: counterexample</text>
+  <text x="382" y="533" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#0f766e">state + trace; gate stays closed</text>
+
+  <!-- Lean -->
+  <rect x="672" y="130" width="280" height="430" rx="16" fill="#ffffff" stroke="#d6d3d1"/>
+  <path d="M672 146 a16 16 0 0 1 16-16 h248 a16 16 0 0 1 16 16 v30 H672 z" fill="#6d28d9"/>
+  <text x="692" y="152" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" letter-spacing="1.2" fill="#ddd6fe">PROVER</text>
+  <text x="692" y="172" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="650" fill="#ffffff">Lean 4</text>
+
+  <rect x="692" y="202" width="240" height="52" rx="8" fill="#f5f3ff"/>
+  <text x="704" y="223" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5b21b6">plan/Plan/Prelude.lean</text>
+  <text x="704" y="241" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#6d28d9">shared Accord primitives</text>
+
+  <rect x="692" y="262" width="240" height="64" rx="8" fill="#f5f3ff"/>
+  <text x="704" y="283" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5b21b6">plan/Plan/Beads/*.lean</text>
+  <text x="704" y="301" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5b21b6">plan/Plan/Domain/*.lean</text>
+  <text x="704" y="317" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#6d28d9">one module per formalized bead</text>
+
+  <rect x="692" y="334" width="240" height="52" rx="8" fill="#f5f3ff"/>
+  <text x="704" y="355" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5b21b6">plan/Plan/Harmony.lean</text>
+  <text x="704" y="373" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#6d28d9">generated; imports active modules</text>
+
+  <rect x="692" y="394" width="240" height="52" rx="8" fill="#f5f3ff"/>
+  <text x="704" y="415" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#5b21b6">plan/accord.lock</text>
+  <text x="704" y="433" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#6d28d9">accepted signatures; no silent weaken</text>
+
+  <rect x="692" y="454" width="240" height="90" rx="8" fill="#ede9fe"/>
+  <text x="704" y="477" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5b21b6">Lake + Lean kernel</text>
+  <text x="704" y="497" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#6d28d9">proofs, allowed axioms</text>
+  <text x="704" y="513" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#6d28d9">elaborated #check signatures</text>
+  <text x="704" y="529" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#6d28d9">executable checks and expectFails</text>
+
+  <!-- Inter-column arrows -->
+  <path d="M308 226 L342 226" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <polygon points="350,226 341,221 341,231" fill="#0f766e"/>
+  <text x="329" y="218" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" fill="#0f766e">export</text>
+
+  <path d="M350 390 L316 390" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+  <polygon points="308,390 317,385 317,395" fill="#1d4ed8"/>
+  <text x="329" y="382" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" fill="#1d4ed8">proofCert</text>
+
+  <path d="M630 226 L664 226" fill="none" stroke="#6d28d9" stroke-width="1.8"/>
+  <polygon points="672,226 663,221 663,231" fill="#6d28d9"/>
+  <text x="651" y="218" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" fill="#6d28d9">verify</text>
+
+  <path d="M672 390 L638 390" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <polygon points="630,390 639,385 639,395" fill="#0f766e"/>
+  <text x="651" y="382" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="10" fill="#0f766e">result</text>
+
+  <!-- Optional checks -->
+  <rect x="28" y="580" width="292" height="92" rx="14" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="48" y="604" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" letter-spacing="1.2" fill="#78716c">OPTIONAL</text>
+  <text x="48" y="626" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1c1917">git pre-push</text>
+  <text x="48" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#0f766e">accord check --all --strict</text>
+  <text x="48" y="662" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#78716c">fails closed if accord is missing</text>
+
+  <rect x="336" y="580" width="292" height="92" rx="14" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="356" y="604" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" letter-spacing="1.2" fill="#78716c">OPTIONAL</text>
+  <text x="356" y="626" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1c1917">CI workflow</text>
+  <text x="356" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#0f766e">accord check --all --strict</text>
+  <text x="356" y="662" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#78716c">same whole-plan re-check</text>
+
+  <!-- App code -->
+  <rect x="644" y="580" width="308" height="92" rx="14" fill="#fafaf9" stroke="#a8a29e" stroke-dasharray="5 4"/>
+  <text x="664" y="604" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" letter-spacing="1.2" fill="#78716c">OUTSIDE THE PROOF</text>
+  <text x="664" y="626" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#1c1917">Application code</text>
+  <text x="664" y="646" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#57534e">starts after bd ready unblocks it</text>
+  <text x="664" y="662" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" fill="#57534e">agent keeps spec and code aligned</text>
+</svg>

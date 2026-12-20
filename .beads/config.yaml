@@ -1,0 +1,4 @@
+sync:
+    remote: "git+https://github.com/dlomsak/accord.git"
+export:
+    auto: true

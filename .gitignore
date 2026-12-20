@@ -1,0 +1,17 @@
+bin/
+*.test
+plan/.lake/
+plan/.accord_checks.lean
+plan/.accord_checks.json
+plan/.accord_probe.lean
+plan/.accord_probe.json
+plan/.accord_audit.lean
+plan/.accord_audit.json
+.accord/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

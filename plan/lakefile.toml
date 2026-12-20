@@ -1,0 +1,6 @@
+name = "plan"
+version = "0.1.0"
+defaultTargets = ["Plan"]
+
+[[lean_lib]]
+name = "Plan"

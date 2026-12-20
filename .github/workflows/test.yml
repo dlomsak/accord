@@ -1,0 +1,51 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Install Lean 4 (elan 4.5.0, Lean 4.37.1)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install Beads (bd) 1.4.0
+        run: |
+          set -euo pipefail
+          version="v1.4.0"
+          archive="beads_1.4.0_linux_amd64.tar.gz"
+          curl -fsSL -o "$archive" "https://github.com/gastownhall/beads/releases/download/${version}/${archive}"
+          curl -fsSL -o checksums.txt "https://github.com/gastownhall/beads/releases/download/${version}/checksums.txt"
+          grep "  ${archive}$" checksums.txt | sha256sum -c -
+          tar -xzf "$archive" bd
+          mkdir -p "$HOME/.local/bin"
+          install -m 0755 bd "$HOME/.local/bin/bd"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          bd version
+
+      - name: Test
+        run: go test ./...
+
+      - name: Demo
+        run: make demo
+
+      - name: Hydrate this repository's Beads plan
+        run: |
+          set -euo pipefail
+          git config user.name "accord-ci"
+          git config user.email "accord-ci@localhost"
+          bd init --non-interactive --skip-hooks --skip-agents --role maintainer --prefix acc --init-if-missing
+          bd import .beads/issues.jsonl
+
+      - name: Check this repository with Accord
+        run: make check

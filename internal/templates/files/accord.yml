@@ -1,0 +1,63 @@
+name: Accord Plan Harmony
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  accord:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Install Lean 4 (elan 4.5.0)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '[:space:]' < plan/lean-toolchain)"
+
+      - name: Install Beads (bd) 1.4.0
+        run: |
+          set -euo pipefail
+          version="v1.4.0"
+          archive="beads_1.4.0_linux_amd64.tar.gz"
+          curl -fsSL -o "$archive" "https://github.com/gastownhall/beads/releases/download/${version}/${archive}"
+          curl -fsSL -o checksums.txt "https://github.com/gastownhall/beads/releases/download/${version}/checksums.txt"
+          grep "  ${archive}$" checksums.txt | sha256sum -c -
+          tar -xzf "$archive" bd
+          mkdir -p "$HOME/.local/bin"
+          install -m 0755 bd "$HOME/.local/bin/bd"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install Accord
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          if [ -f cmd/accord/main.go ] && [ -f go.mod ]; then
+            go build -o "$HOME/.local/bin/accord" ./cmd/accord
+          elif go install github.com/dlomsak/accord/cmd/accord@latest; then
+            :
+          elif ! command -v accord >/dev/null 2>&1; then
+            echo "Install Accord from a clone with make install, or run go install github.com/dlomsak/accord/cmd/accord@latest." >&2
+            exit 1
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if [ -x "$HOME/go/bin/accord" ]; then
+            ln -sf "$HOME/go/bin/accord" "$HOME/.local/bin/accord"
+          fi
+
+      - name: Cache Lean .olean build artifacts
+        uses: actions/cache@v4
+        with:
+          path: plan/.lake/build
+          key: accord-olean-${{ runner.os }}-${{ hashFiles('plan/lean-toolchain', 'plan/lakefile.toml', 'plan/Plan/**/*.lean') }}
+          restore-keys: |
+            accord-olean-${{ runner.os }}-
+
+      - name: Verify whole-repo plan harmony
+        run: accord check --all --strict --json

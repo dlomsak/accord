@@ -1,0 +1,32 @@
+formula = "accord-plan"
+description = "Formalized planning workflow gated by Accord Lean 4 harmony proofs"
+version = 1
+type = "workflow"
+
+[vars.feature]
+description = "Name of the feature or behavioral change being planned"
+required = true
+
+[[steps]]
+id = "formalize"
+title = "Formalize {{feature}} in Lean 4"
+type = "task"
+description = """
+Write plan/Plan/Beads/<Module>.lean modeling the behavioral invariants, executable checks,
+negative expectFails probes, and inhabited modelWitness for {{feature}}.
+Attach metadata.accord to this bead via `bd update <id> --metadata '{"accord":{...}}'`.
+"""
+
+[[steps]]
+id = "harmony-gate"
+title = "Accord Lean 4 harmony gate for {{feature}}"
+type = "gate"
+needs = ["formalize"]
+description = "Resolved only by running `accord gate <epic-or-bead-id>`."
+
+[[steps]]
+id = "implement"
+title = "Implement {{feature}}"
+type = "task"
+needs = ["harmony-gate"]
+description = "Unblocked into `bd ready` only after Accord verifies plan harmony in Lean 4."
